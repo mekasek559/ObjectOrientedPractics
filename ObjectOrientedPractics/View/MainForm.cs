@@ -12,7 +12,7 @@ namespace ObjectOrientedPractics
             item.Name = "Sigarets";
             var someString = item.Name;
 
-            MessageBox.Show(item.Cost);
+            MessageBox.Show(item.Name);
         }
 
         private void Form1_Load(object sender, EventArgs e)
