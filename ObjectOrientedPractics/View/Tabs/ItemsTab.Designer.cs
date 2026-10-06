@@ -135,7 +135,6 @@
             ItemsLabel.Size = new Size(49, 20);
             ItemsLabel.TabIndex = 0;
             ItemsLabel.Text = "Items";
-            ItemsLabel.Click += label1_Click;
             // 
             // RightPanel
             // 
@@ -154,7 +153,6 @@
             RightPanel.Name = "RightPanel";
             RightPanel.Size = new Size(474, 594);
             RightPanel.TabIndex = 1;
-            RightPanel.Paint += panel2_Paint;
             // 
             // DescriptionTextBox
             // 
@@ -176,7 +174,6 @@
             DescriptionLabel.Size = new Size(88, 20);
             DescriptionLabel.TabIndex = 7;
             DescriptionLabel.Text = "Description:";
-            DescriptionLabel.Click += label6_Click;
             // 
             // NameTextBox
             // 
@@ -198,7 +195,6 @@
             NameLabel.Size = new Size(52, 20);
             NameLabel.TabIndex = 5;
             NameLabel.Text = "Name:";
-            NameLabel.Click += label5_Click;
             // 
             // CostLabel
             // 
@@ -208,7 +204,6 @@
             CostLabel.Size = new Size(41, 20);
             CostLabel.TabIndex = 4;
             CostLabel.Text = "Cost:";
-            CostLabel.Click += label4_Click;
             // 
             // IdLabel
             // 
@@ -254,7 +249,6 @@
             Controls.Add(tableLayoutPanel1);
             Name = "ItemsTab";
             Size = new Size(800, 600);
-            Load += ItemsTab_Load;
             tableLayoutPanel1.ResumeLayout(false);
             LeftPanel.ResumeLayout(false);
             LeftPanel.PerformLayout();

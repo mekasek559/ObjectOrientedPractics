@@ -1,50 +1,138 @@
-﻿using System;
+﻿using ObjectOrientedPractics.Model;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
     public partial class ItemsTab : UserControl
     {
+        // Список всех товаров
+        private List<Item> _items = new List<Item>();
+
+        // Текущий выбранный товар
+        private Item _currentItem;
+
         public ItemsTab()
         {
             InitializeComponent();
+
+            // Поле ID делаем только для чтения
+            IdTextBox.ReadOnly = true;
+
+            // Привязываем кнопки и поля к их обработчикам
+            AddButton.Click += AddButton_Click;
+            RemoveButton.Click += RemoveButton_Click;
+            ItemslistBox.SelectedIndexChanged += ItemslistBox_SelectedIndexChanged;
+
+            CostTextBox.TextChanged += CostTextBox_TextChanged;
+            NameTextBox.TextChanged += NameTextBox_TextChanged;
+            DescriptionTextBox.TextChanged += DescriptionTextBox_TextChanged;
         }
 
-        private void ItemsTab_Load(object sender, EventArgs e)
+        // Кнопка Add
+        private void AddButton_Click(object sender, EventArgs e)
         {
+            // Создаем новый товар с базовыми данными
+            _currentItem = new Item("Товар " + (_items.Count + 1), "Описание", 0);
 
+            // Добавляем в список и в ListBox
+            _items.Add(_currentItem);
+            ItemslistBox.Items.Add(_currentItem.Name);
+
+            // Выделяем только что добавленный товар
+            ItemslistBox.SelectedIndex = _items.Count - 1;
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        // Кнопка Remove
+        private void RemoveButton_Click(object sender, EventArgs e)
         {
+            int index = ItemslistBox.SelectedIndex;
 
+            // Если ничего не выбрано — ничего не делаем
+            if (index == -1) return;
+
+            // Удаляем товар из обоих списков
+            _items.RemoveAt(index);
+            ItemslistBox.Items.RemoveAt(index);
+            _currentItem = null;
+
+            // Очищаем текстовые поля
+            IdTextBox.Text = "";
+            CostTextBox.Text = "";
+            NameTextBox.Text = "";
+            DescriptionTextBox.Text = "";
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e)
+        // Выбор товара в списке
+        private void ItemslistBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            // Если выбор сбросился
+            if (ItemslistBox.SelectedIndex == -1) return;
 
+            // Запоминаем выбранный товар и выводим его данные в TextBox
+            _currentItem = _items[ItemslistBox.SelectedIndex];
+
+            IdTextBox.Text = _currentItem.Id.ToString();
+            CostTextBox.Text = _currentItem.Cost.ToString();
+            NameTextBox.Text = _currentItem.Name;
+            DescriptionTextBox.Text = _currentItem.Info;
         }
 
-        private void label4_Click(object sender, EventArgs e)
+        // Изменение стоимости
+        private void CostTextBox_TextChanged(object sender, EventArgs e)
         {
+            if (_currentItem == null) return;
 
+            try
+            {
+                _currentItem.Cost = double.Parse(CostTextBox.Text);
+            }
+            catch
+            {
+                // Если ввели буквы или число вне диапазона — просто игнорируем
+            }
         }
 
-        private void label5_Click(object sender, EventArgs e)
+        // Изменение названия
+        private void NameTextBox_TextChanged(object sender, EventArgs e)
         {
+            if (_currentItem == null) return;
 
+            try
+            {
+                _currentItem.Name = NameTextBox.Text;
+
+                // Обновляем строчку в списке слева
+                ItemslistBox.Items[ItemslistBox.SelectedIndex] = _currentItem.Name;
+            }
+            catch
+            {
+                // Если строка длиннее 200 символов — игнорируем
+            }
         }
 
-        private void label6_Click(object sender, EventArgs e)
+        // Изменение описания
+        private void DescriptionTextBox_TextChanged(object sender, EventArgs e)
         {
+            if (_currentItem == null) return;
 
+            try
+            {
+                _currentItem.Info = DescriptionTextBox.Text;
+            }
+            catch
+            {
+                // Если строка длиннее 1000 символов — игнорируем
+            }
         }
+
+        // Пустые методы (нужны, так как они сгенерированы в ItemsTab.Designer.cs)
+        private void ItemsTab_Load(object sender, EventArgs e) { }
+        private void panel2_Paint(object sender, PaintEventArgs e) { }
+        private void label1_Click(object sender, EventArgs e) { }
+        private void label4_Click(object sender, EventArgs e) { }
+        private void label5_Click(object sender, EventArgs e) { }
+        private void label6_Click(object sender, EventArgs e) { }
     }
 }
