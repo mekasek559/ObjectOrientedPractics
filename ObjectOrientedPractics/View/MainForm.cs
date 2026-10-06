@@ -6,13 +6,7 @@ namespace ObjectOrientedPractics
     {
         public MainForm()
         {
-            InitializeComponent();
-
-            var item = new Item();
-            item.Name = "Sigarets";
-            var someString = item.Name;
-
-            MessageBox.Show(item.Name);
+            InitializeComponent();     
         }
 
         private void Form1_Load(object sender, EventArgs e)
