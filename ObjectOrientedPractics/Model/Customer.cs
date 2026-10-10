@@ -14,7 +14,7 @@ public class Customer
     private static int _lastId = 1;
     private readonly int _id;
     private string _fullname;
-    private string _adress;
+    private string _address;
     public int Id { get { return _id; } }
 
 
@@ -26,23 +26,23 @@ public class Customer
         }
         set
         {
-            ValueValidator.AssertStringOnLength(value, 200, "Fullname");
+            ValueValidator.AssertStringOnLength(value, 200, nameof(Fullname));
             _fullname = value;
         }
 
     }
 
 
-    public string Adress
+    public string Address
     {
         get
         {
-            return _adress;
+            return _address;
         }
         set
         {
-            ValueValidator.AssertStringOnLength(value, 500, "Adress");
-            _adress = value;
+            ValueValidator.AssertStringOnLength(value, 500, nameof(Address));
+            _address = value;
         }
     }
 
@@ -52,10 +52,10 @@ public class Customer
         _id = IdGenerator.GetNextId();
     }
 
-    public Customer(string fullname, string adress)
+    public Customer(string fullname, string address)
     {
         Fullname = fullname;
-        Adress = adress;
+        Address = address;
         _id = IdGenerator.GetNextId();
     }
 }

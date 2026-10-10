@@ -87,7 +87,7 @@
             ButtonTableLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             ButtonTableLayoutPanel.Controls.Add(AddButton, 0, 0);
             ButtonTableLayoutPanel.Controls.Add(RemoveButton, 1, 0);
-            ButtonTableLayoutPanel.Location = new Point(3, 541);
+            ButtonTableLayoutPanel.Location = new Point(2, 541);
             ButtonTableLayoutPanel.Name = "ButtonTableLayoutPanel";
             ButtonTableLayoutPanel.RowCount = 1;
             ButtonTableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
