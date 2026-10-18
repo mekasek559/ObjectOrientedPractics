@@ -4,12 +4,12 @@ using System;
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
-    /// Представляет товар в системе.
+    /// Товар.
     /// </summary>
     public class Item
     {
         /// <summary>
-        /// Уникальный идентификатор товара.
+        /// Уникальный ID товара.
         /// </summary>
         private readonly int _id;
 
@@ -39,7 +39,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает и задает название товара. Должно содержать не более 200 символов.
         /// </summary>
-        /// <exception cref="ArgumentException">Выбрасывается, если длина строки превышает 200 символов.</exception>
+        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 200 символов.</exception>
         public string Name
         {
             get => _name;
@@ -53,7 +53,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает и задает описание товара. Должно содержать не более 1000 символов.
         /// </summary>
-        /// <exception cref="ArgumentException">Выбрасывается, если длина строки превышает 1000 символов.</exception>
+        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 1000 символов.</exception>
         public string Info
         {
             get => _info;
@@ -67,7 +67,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает и задает стоимость товара. Должна быть в диапазоне от 0 до 100 000.
         /// </summary>
-        /// <exception cref="ArgumentException">Выбрасывается, если стоимость меньше 0 или больше 100 000.</exception>
+        /// <exception cref="ArgumentException">Вызывается, если стоимость меньше 0 или больше 100 000.</exception>
         public double Cost
         {
             get => _cost;

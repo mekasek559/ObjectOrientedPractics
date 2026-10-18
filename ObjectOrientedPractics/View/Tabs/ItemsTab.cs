@@ -90,7 +90,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                // Если ввели буквы или число вне диапазона — просто игнорируем
+    
             }
         }
 
@@ -108,7 +108,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                // Если строка длиннее 200 символов — игнорируем
+                
             }
         }
 
@@ -123,11 +123,9 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                // Если строка длиннее 1000 символов — игнорируем
+                
             }
         }
-
-        // Пустые методы (нужны, так как они сгенерированы в ItemsTab.Designer.cs)
         private void ItemsTab_Load(object sender, EventArgs e) { }
         private void panel2_Paint(object sender, PaintEventArgs e) { }
         private void label1_Click(object sender, EventArgs e) { }

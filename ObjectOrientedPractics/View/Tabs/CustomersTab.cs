@@ -89,7 +89,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                // Если имя больше 200 символов — ошибка перехватывается
+                
             }
         }
 
@@ -104,7 +104,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                // Если адрес больше 500 символов — ошибка перехватывается
+                
             }
         }
     }

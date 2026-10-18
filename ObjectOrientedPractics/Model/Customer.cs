@@ -4,12 +4,12 @@ using System;
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
-    /// Представляет покупателя в системе.
+    /// Покупатель.
     /// </summary>
     public class Customer
     {
         /// <summary>
-        /// Уникальный идентификатор покупателя.
+        /// Уникальный ID покупателя.
         /// </summary>
         private readonly int _id;
 
@@ -24,7 +24,7 @@ namespace ObjectOrientedPractics.Model
         private string _address;
 
         /// <summary>
-        /// Возвращает уникальный идентификатор покупателя.
+        /// Возвращает уникальный ID покупателя.
         /// </summary>
         public int Id
         {
@@ -34,7 +34,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает и задает полное имя покупателя. Должно содержать не более 200 символов.
         /// </summary>
-        /// <exception cref="ArgumentException">Выбрасывается, если длина строки превышает 200 символов.</exception>
+        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 200 символов.</exception>
         public string Fullname
         {
             get => _fullname;
@@ -48,7 +48,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает и задает адрес доставки покупателя. Должен содержать не более 500 символов.
         /// </summary>
-        /// <exception cref="ArgumentException">Выбрасывается, если длина строки превышает 500 символов.</exception>
+        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 500 символов.</exception>
         public string Address
         {
             get => _address;
