@@ -21,7 +21,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Адрес доставки покупателя.
         /// </summary>
-        private string _address;
+        private Address _address;
 
         /// <summary>
         /// Возвращает уникальный ID покупателя.
@@ -49,14 +49,10 @@ namespace ObjectOrientedPractics.Model
         /// Возвращает и задает адрес доставки покупателя. Должен содержать не более 500 символов.
         /// </summary>
         /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 500 символов.</exception>
-        public string Address
+        public Address Address
         {
             get => _address;
-            set
-            {
-                ValueValidator.AssertStringOnLength(value, 500, nameof(Address));
-                _address = value;
-            }
+            set => _address = value;
         }
 
         /// <summary>
@@ -65,6 +61,7 @@ namespace ObjectOrientedPractics.Model
         public Customer()
         {
             _id = IdGenerator.GetNextId();
+            Address = new Address();
         }
 
         /// <summary>
@@ -72,7 +69,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         /// <param name="fullname">Полное имя покупателя. Должно быть не более 200 символов.</param>
         /// <param name="address">Адрес доставки покупателя. Должен быть не более 500 символов.</param>
-        public Customer(string fullname, string address)
+        public Customer(string fullname, Address address)
         {
             Fullname = fullname;
             Address = address;

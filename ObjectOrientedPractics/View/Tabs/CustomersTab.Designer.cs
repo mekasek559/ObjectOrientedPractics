@@ -23,8 +23,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            AddressTextBox = new TextBox();
-            AddressLabel = new Label();
+            Model.Address address1 = new Model.Address();
             FullNameTextBox = new TextBox();
             FullNameLabel = new Label();
             IdLabel = new Label();
@@ -38,32 +37,12 @@
             LeftPanel = new Panel();
             RightPanel = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
+            AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             ButtonTableLayoutPanel.SuspendLayout();
             LeftPanel.SuspendLayout();
             RightPanel.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
-            // 
-            // AddressTextBox
-            // 
-            AddressTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            AddressTextBox.BackColor = SystemColors.Control;
-            AddressTextBox.BorderStyle = BorderStyle.FixedSingle;
-            AddressTextBox.Location = new Point(3, 256);
-            AddressTextBox.MaximumSize = new Size(700, 160);
-            AddressTextBox.Multiline = true;
-            AddressTextBox.Name = "AddressTextBox";
-            AddressTextBox.Size = new Size(468, 160);
-            AddressTextBox.TabIndex = 8;
-            // 
-            // AddressLabel
-            // 
-            AddressLabel.AutoSize = true;
-            AddressLabel.Location = new Point(8, 233);
-            AddressLabel.Name = "AddressLabel";
-            AddressLabel.Size = new Size(65, 20);
-            AddressLabel.TabIndex = 7;
-            AddressLabel.Text = "Address:";
             // 
             // FullNameTextBox
             // 
@@ -187,8 +166,7 @@
             // RightPanel
             // 
             RightPanel.BackColor = SystemColors.Control;
-            RightPanel.Controls.Add(AddressTextBox);
-            RightPanel.Controls.Add(AddressLabel);
+            RightPanel.Controls.Add(AddressControl);
             RightPanel.Controls.Add(FullNameTextBox);
             RightPanel.Controls.Add(FullNameLabel);
             RightPanel.Controls.Add(IdLabel);
@@ -215,6 +193,21 @@
             tableLayoutPanel1.Size = new Size(800, 600);
             tableLayoutPanel1.TabIndex = 1;
             // 
+            // AddressControl
+            // 
+            address1.Apartment = "";
+            address1.Building = "";
+            address1.City = "";
+            address1.Country = "";
+            address1.Index = 100000;
+            address1.Street = "";
+            AddressControl.Address = address1;
+            AddressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            AddressControl.Location = new Point(8, 275);
+            AddressControl.Name = "AddressControl";
+            AddressControl.Size = new Size(1007, 260);
+            AddressControl.TabIndex = 7;
+            // 
             // CustomersTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -232,9 +225,6 @@
         }
 
         #endregion
-
-        private TextBox AddressTextBox;
-        private Label AddressLabel;
         private TextBox FullNameTextBox;
         private Label FullNameLabel;
         private Label IdLabel;
@@ -248,5 +238,6 @@
         private Panel LeftPanel;
         private Panel RightPanel;
         private TableLayoutPanel tableLayoutPanel1;
+        private Controls.AddressControl AddressControl;
     }
 }

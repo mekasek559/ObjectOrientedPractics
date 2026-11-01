@@ -1,0 +1,166 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using ObjectOrientedPractics.Services;
+using System;
+
+namespace ObjectOrientedPractics.Model
+{
+    /// <summary>
+    /// Представляет адрес доставки.
+    /// </summary>
+    public class Address
+    {
+        /// <summary>
+        /// Почтовый индекс.
+        /// </summary>
+        private int _index;
+
+        /// <summary>
+        /// Страна или регион.
+        /// </summary>
+        private string _country;
+
+        /// <summary>
+        /// Город (населенный пункт).
+        /// </summary>
+        private string _city;
+
+        /// <summary>
+        /// Улица.
+        /// </summary>
+        private string _street;
+
+        /// <summary>
+        /// Номер дома.
+        /// </summary>
+        private string _building;
+
+        /// <summary>
+        /// Номер квартиры или помещения.
+        /// </summary>
+        private string _apartment;
+
+        /// <summary>
+        /// Возвращает и задает почтовый индекс. Должен быть шестизначным числом.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если индекс не является шестизначным числом.</exception>
+        public int Index
+        {
+            get => _index;
+            set
+            {
+                if (value < 100000 || value > 999999)
+                {
+                    throw new ArgumentException("Index must be a six-digit number (100000 - 999999)");
+                }
+                _index = value;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает и задает страну или регион. Должна быть не длиннее 50 символов.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина превышает 50 символов.</exception>
+        public string Country
+        {
+            get => _country;
+            set
+            {
+                ValueValidator.AssertStringOnLength(value, 50, nameof(Country));
+                _country = value;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает и задает город. Должен быть не длиннее 50 символов.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина превышает 50 символов.</exception>
+        public string City
+        {
+            get => _city;
+            set
+            {
+                ValueValidator.AssertStringOnLength(value, 50, nameof(City));
+                _city = value;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает и задает улицу. Должна быть не длиннее 100 символов.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина превышает 100 символов.</exception>
+        public string Street
+        {
+            get => _street;
+            set
+            {
+                ValueValidator.AssertStringOnLength(value, 100, nameof(Street));
+                _street = value;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает и задает номер дома. Должен быть не длиннее 10 символов.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина превышает 10 символов.</exception>
+        public string Building
+        {
+            get => _building;
+            set
+            {
+                ValueValidator.AssertStringOnLength(value, 10, nameof(Building));
+                _building = value;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает и задает номер квартиры. Должен быть не длиннее 10 символов.
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина превышает 10 символов.</exception>
+        public string Apartment
+        {
+            get => _apartment;
+            set
+            {
+                ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
+                _apartment = value;
+            }
+        }
+
+        /// <summary>
+        /// Создает экземпляр класса <see cref="Address"/> по умолчанию.
+        /// </summary>
+        public Address()
+        {
+            Index = 100000;
+            Country = string.Empty;
+            City = string.Empty;
+            Street = string.Empty;
+            Building = string.Empty;
+            Apartment = string.Empty;
+        }
+
+        /// <summary>
+        /// Создает экземпляр класса <see cref="Address"/> с инициализацией полей.
+        /// </summary>
+        /// <param name="index">Шестизначный почтовый индекс.</param>
+        /// <param name="country">Страна/регион (до 50 символов).</param>
+        /// <param name="city">Город (до 50 символов).</param>
+        /// <param name="street">Улица (до 100 символов).</param>
+        /// <param name="building">Номер дома (до 10 символов).</param>
+        /// <param name="apartment">Номер квартиры (до 10 символов).</param>
+        public Address(int index, string country, string city, string street, string building, string apartment)
+        {
+            Index = index;
+            Country = country;
+            City = city;
+            Street = street;
+            Building = building;
+            Apartment = apartment;
+        }
+    }
+}

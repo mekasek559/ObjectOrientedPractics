@@ -13,14 +13,40 @@ namespace ObjectOrientedPractics.View.Tabs
         // Текущий выбранный товар
         private Item _currentItem;
 
+        /// <summary>
+        /// Возвращает и задает список товаров вкладки.
+        /// </summary>
+        [System.ComponentModel.Browsable(false)]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public List<Item> Items
+        {
+            get => _items;
+            set
+            {
+                _items = value;
+                ItemslistBox.Items.Clear();
+
+                if (_items != null)
+                {
+                    foreach (var item in _items)
+                    {
+                        ItemslistBox.Items.Add(item.Name);
+                    }
+                }
+            }
+        }
+
         public ItemsTab()
         {
             InitializeComponent();
 
-            // Поле ID делаем только для чтения
             IdTextBox.ReadOnly = true;
 
-            // Привязываем кнопки и поля к их обработчикам
+            // Заполняем ComboBox всеми категориями из перечисления
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+            CategoryComboBox.SelectedIndex = -1;
+
+            // Подписываемся на события
             AddButton.Click += AddButton_Click;
             RemoveButton.Click += RemoveButton_Click;
             ItemslistBox.SelectedIndexChanged += ItemslistBox_SelectedIndexChanged;
@@ -28,19 +54,19 @@ namespace ObjectOrientedPractics.View.Tabs
             CostTextBox.TextChanged += CostTextBox_TextChanged;
             NameTextBox.TextChanged += NameTextBox_TextChanged;
             DescriptionTextBox.TextChanged += DescriptionTextBox_TextChanged;
+
+            // Событие выбора категории
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
         }
 
         // Кнопка Add
         private void AddButton_Click(object sender, EventArgs e)
         {
-            // Создаем новый товар с базовыми данными
-            _currentItem = new Item("Товар " + (_items.Count + 1), "Описание", 0);
+            // Передаем Category.Other 4-м параметром в конструктор
+            _currentItem = new Item("Товар " + (_items.Count + 1), "Описание", 0, Category.Other);
 
-            // Добавляем в список и в ListBox
             _items.Add(_currentItem);
             ItemslistBox.Items.Add(_currentItem.Name);
-
-            // Выделяем только что добавленный товар
             ItemslistBox.SelectedIndex = _items.Count - 1;
         }
 
@@ -62,6 +88,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CostTextBox.Text = "";
             NameTextBox.Text = "";
             DescriptionTextBox.Text = "";
+            CategoryComboBox.SelectedIndex = -1;
         }
 
         // Выбор товара в списке
@@ -75,6 +102,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
             IdTextBox.Text = _currentItem.Id.ToString();
             CostTextBox.Text = _currentItem.Cost.ToString();
+            CategoryComboBox.SelectedItem = _currentItem.Category; // Отображаем категорию
             NameTextBox.Text = _currentItem.Name;
             DescriptionTextBox.Text = _currentItem.Info;
         }
@@ -90,7 +118,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-    
+
             }
         }
 
@@ -108,7 +136,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                
+
             }
         }
 
@@ -123,8 +151,15 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             catch
             {
-                
+
             }
+        }
+        // Изменение категории
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_currentItem == null || CategoryComboBox.SelectedIndex == -1) return;
+
+            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
         }
         private void ItemsTab_Load(object sender, EventArgs e) { }
         private void panel2_Paint(object sender, PaintEventArgs e) { }
@@ -132,5 +167,10 @@ namespace ObjectOrientedPractics.View.Tabs
         private void label4_Click(object sender, EventArgs e) { }
         private void label5_Click(object sender, EventArgs e) { }
         private void label6_Click(object sender, EventArgs e) { }
+
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -88,7 +88,13 @@ namespace ObjectOrientedPractics.Model
         public Item()
         {
             _id = IdGenerator.GetNextId();
+            Category = Category.Other;
         }
+
+        /// <summary>
+        /// Возвращает и задает категорию товара.
+        /// </summary>
+        public Category Category { get; set; }
 
         /// <summary>
         /// Создает экземпляр класса <see cref="Item"/> с инициализацией полей.
@@ -96,11 +102,12 @@ namespace ObjectOrientedPractics.Model
         /// <param name="name">Название товара. Должно быть не более 200 символов.</param>
         /// <param name="info">Описание товара. Должно быть не более 1000 символов.</param>
         /// <param name="cost">Стоимость товара. Должна быть в диапазоне от 0 до 100 000.</param>
-        public Item(string name, string info, double cost)
+        public Item(string name, string info, double cost, Category category)
         {
             Name = name;
             Info = info;
             Cost = cost;
+            Category = category;
             _id = IdGenerator.GetNextId();
         }
     }
