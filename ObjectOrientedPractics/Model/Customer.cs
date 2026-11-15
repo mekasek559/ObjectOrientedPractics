@@ -1,15 +1,16 @@
 ﻿using ObjectOrientedPractics.Services;
 using System;
+using System.Collections.Generic;
 
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
-    /// Покупатель.
+    /// Представляет покупателя в системе.
     /// </summary>
     public class Customer
     {
         /// <summary>
-        /// Уникальный ID покупателя.
+        /// Уникальный идентификатор покупателя.
         /// </summary>
         private readonly int _id;
 
@@ -24,17 +25,24 @@ namespace ObjectOrientedPractics.Model
         private Address _address;
 
         /// <summary>
-        /// Возвращает уникальный ID покупателя.
+        /// Корзина товаров покупателя.
         /// </summary>
-        public int Id
-        {
-            get => _id;
-        }
+        private Cart _cart;
+
+        /// <summary>
+        /// Список заказов покупателя.
+        /// </summary>
+        private List<Order> _orders;
+
+        /// <summary>
+        /// Возвращает уникальный идентификатор покупателя.
+        /// </summary>
+        public int Id => _id;
 
         /// <summary>
         /// Возвращает и задает полное имя покупателя. Должно содержать не более 200 символов.
         /// </summary>
-        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 200 символов.</exception>
+        /// <exception cref="ArgumentException">Выбрасывается, если длина строки превышает 200 символов.</exception>
         public string Fullname
         {
             get => _fullname;
@@ -46,13 +54,30 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Возвращает и задает адрес доставки покупателя. Должен содержать не более 500 символов.
+        /// Возвращает и задает адрес доставки покупателя.
         /// </summary>
-        /// <exception cref="ArgumentException">Вызывается, если длина строки превышает 500 символов.</exception>
         public Address Address
         {
             get => _address;
             set => _address = value;
+        }
+
+        /// <summary>
+        /// Возвращает и задает корзину товаров покупателя.
+        /// </summary>
+        public Cart Cart
+        {
+            get => _cart;
+            set => _cart = value;
+        }
+
+        /// <summary>
+        /// Возвращает и задает список заказов покупателя.
+        /// </summary>
+        public List<Order> Orders
+        {
+            get => _orders;
+            set => _orders = value;
         }
 
         /// <summary>
@@ -62,18 +87,22 @@ namespace ObjectOrientedPractics.Model
         {
             _id = IdGenerator.GetNextId();
             Address = new Address();
+            Cart = new Cart();
+            Orders = new List<Order>();
         }
 
         /// <summary>
         /// Создает экземпляр класса <see cref="Customer"/> с инициализацией полей.
         /// </summary>
         /// <param name="fullname">Полное имя покупателя. Должно быть не более 200 символов.</param>
-        /// <param name="address">Адрес доставки покупателя. Должен быть не более 500 символов.</param>
+        /// <param name="address">Объект адреса доставки.</param>
         public Customer(string fullname, Address address)
         {
+            _id = IdGenerator.GetNextId();
             Fullname = fullname;
             Address = address;
-            _id = IdGenerator.GetNextId();
+            Cart = new Cart();
+            Orders = new List<Order>();
         }
     }
 }

@@ -34,6 +34,8 @@ namespace ObjectOrientedPractics.View.Controls
         /// <summary>
         /// Возвращает и задает отображаемый адрес.
         /// </summary>
+        [System.ComponentModel.Browsable(false)]
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
         public Address Address
         {
             get => _address;
