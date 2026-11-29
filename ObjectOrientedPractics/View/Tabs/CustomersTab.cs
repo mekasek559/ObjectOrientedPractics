@@ -56,6 +56,7 @@ namespace ObjectOrientedPractics.View.Tabs
             RemoveButton.Click += RemoveButton_Click;
             CustomerslistBox.SelectedIndexChanged += CustomerslistBox_SelectedIndexChanged;
             FullNameTextBox.TextChanged += FullNameTextBox_TextChanged;
+            IsPriorityCheckBox.CheckedChanged += IsPriorityCheckBox_CheckedChanged;
         }
 
         private void AddButton_Click(object sender, EventArgs e)
@@ -82,6 +83,7 @@ namespace ObjectOrientedPractics.View.Tabs
             IdTextBox.Text = "";
             FullNameTextBox.Text = "";
             AddressControl.Address = null;
+            IsPriorityCheckBox.Checked = false;
         }
 
         private void CustomerslistBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -93,6 +95,7 @@ namespace ObjectOrientedPractics.View.Tabs
             IdTextBox.Text = _currentCustomer.Id.ToString();
             FullNameTextBox.Text = _currentCustomer.Fullname;
             AddressControl.Address = _currentCustomer.Address;
+            IsPriorityCheckBox.Checked = _currentCustomer.IsPriority;
         }
 
         private void FullNameTextBox_TextChanged(object sender, EventArgs e)
@@ -108,6 +111,16 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 // Игнорируем некорректную длину имени
             }
+        }
+
+        /// <summary>
+        /// Обработчик изменения флага приоритетности покупателя.
+        /// </summary>
+        private void IsPriorityCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null) return;
+
+            _currentCustomer.IsPriority = IsPriorityCheckBox.Checked;
         }
     }
 }

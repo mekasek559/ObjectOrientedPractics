@@ -35,6 +35,11 @@ namespace ObjectOrientedPractics.Model
         private List<Order> _orders;
 
         /// <summary>
+        /// Флаг приоритетного обслуживания покупателя.
+        /// </summary>
+        private bool _isPriority;
+
+        /// <summary>
         /// Возвращает уникальный идентификатор покупателя.
         /// </summary>
         public int Id => _id;
@@ -79,6 +84,14 @@ namespace ObjectOrientedPractics.Model
             get => _orders;
             set => _orders = value;
         }
+        /// <summary>
+        /// Возвращает и задает значение, указывающее, является ли покупатель приоритетным.
+        /// </summary>
+        public bool IsPriority
+        {
+            get => _isPriority;
+            set => _isPriority = value;
+        }
 
         /// <summary>
         /// Создает экземпляр класса <see cref="Customer"/> по умолчанию.
@@ -89,6 +102,7 @@ namespace ObjectOrientedPractics.Model
             Address = new Address();
             Cart = new Cart();
             Orders = new List<Order>();
+            IsPriority = false;
         }
 
         /// <summary>
@@ -103,6 +117,7 @@ namespace ObjectOrientedPractics.Model
             Address = address;
             Cart = new Cart();
             Orders = new List<Order>();
+            IsPriority = false;
         }
     }
 }

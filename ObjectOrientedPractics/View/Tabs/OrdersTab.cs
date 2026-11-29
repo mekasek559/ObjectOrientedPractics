@@ -27,6 +27,24 @@ namespace ObjectOrientedPractics.View.Tabs
         private Order _currentOrder;
 
         /// <summary>
+        /// Доступные диапазоны времени доставки.
+        /// </summary>
+        private readonly string[] _deliveryTimes =
+        {
+            "9:00-11:00",
+            "11:00-13:00",
+            "13:00-15:00",
+            "15:00-17:00",
+            "17:00-19:00",
+            "19:00-21:00"
+        };
+
+        /// <summary>
+        /// Текущий выбранный приоритетный заказ.
+        /// </summary>
+        private PriorityOrder _selectedPriorityOrder;
+
+        /// <summary>
         /// Возвращает и задает список покупателей.
         /// </summary>
         [Browsable(false)]
@@ -62,6 +80,12 @@ namespace ObjectOrientedPractics.View.Tabs
             // Подписка на события выбора строки в таблице и смены статуса
             OrdersDataGridView.SelectionChanged += OrdersDataGridView_SelectionChanged;
             StatusComboBox.SelectedIndexChanged += StatusComboBox_SelectedIndexChanged;
+
+            DeliveryTimeComboBox.Items.AddRange(_deliveryTimes);
+            DeliveryTimeComboBox.SelectedIndex = -1;
+            PriorityOptionsPanel.Visible = false;
+
+            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
         }
 
         /// <summary>
@@ -122,6 +146,10 @@ namespace ObjectOrientedPractics.View.Tabs
             AddressControl.Address = null;
             OrderItemsListBox.Items.Clear();
             AmountDigitLabel.Text = "0,00";
+
+            _selectedPriorityOrder = null;
+            PriorityOptionsPanel.Visible = false;
+            DeliveryTimeComboBox.SelectedIndex = -1;
         }
 
         // Выбор заказа в таблице
@@ -138,6 +166,19 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 ClearOrderInfo();
                 return;
+            }
+
+            if (_currentOrder is PriorityOrder priorityOrder)
+            {
+                _selectedPriorityOrder = priorityOrder;
+                PriorityOptionsPanel.Visible = true;
+                DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
+            }
+            else
+            {
+                _selectedPriorityOrder = null;
+                PriorityOptionsPanel.Visible = false;
+                DeliveryTimeComboBox.SelectedIndex = -1;
             }
 
             _currentOrder = _orders[index];
@@ -175,6 +216,20 @@ namespace ObjectOrientedPractics.View.Tabs
         private void OrdersDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void RightPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+        /// <summary>
+        /// Обработчик изменения времени доставки для приоритетного заказа.
+        /// </summary>
+        private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_selectedPriorityOrder == null || DeliveryTimeComboBox.SelectedIndex == -1) return;
+
+            _selectedPriorityOrder.DeliveryTime = DeliveryTimeComboBox.SelectedItem.ToString();
         }
     }
 }

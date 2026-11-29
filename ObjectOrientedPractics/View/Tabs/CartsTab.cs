@@ -169,14 +169,30 @@ namespace ObjectOrientedPractics.View.Tabs
             UpdateCartListBox();
         }
 
-        // Кнопка Create Order
+        /// <summary>
+        /// Обработчик нажатия кнопки создания заказа.
+        /// </summary>
         private void CreateOrderButton_Click(object sender, EventArgs e)
         {
             if (CurrentCustomer == null || CurrentCustomer.Cart.Items.Count == 0) return;
 
-            Order newOrder = new Order(CurrentCustomer.Address, CurrentCustomer.Cart.Items);
-            CurrentCustomer.Orders.Add(newOrder);
+            Order newOrder;
 
+            if (CurrentCustomer.IsPriority)
+            {
+                newOrder = new PriorityOrder(
+                    CurrentCustomer.Address,
+                    CurrentCustomer.Cart.Items,
+                    DateTime.Now,
+                    "9:00-11:00"
+                );
+            }
+            else
+            {
+                newOrder = new Order(CurrentCustomer.Address, CurrentCustomer.Cart.Items);
+            }
+
+            CurrentCustomer.Orders.Add(newOrder);
             CurrentCustomer.Cart.Items.Clear();
             UpdateCartListBox();
         }

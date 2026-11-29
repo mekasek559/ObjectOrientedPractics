@@ -28,34 +28,38 @@
         /// </summary>
         private void InitializeComponent()
         {
-            Model.Address address2 = new Model.Address();
             tableLayoutPanel1 = new TableLayoutPanel();
             LeftPanel = new Panel();
             OrdersDataGridView = new DataGridView();
-            OrdersLabel = new Label();
-            RightPanel = new Panel();
             IdColumn = new DataGridViewTextBoxColumn();
             CreatedColumn = new DataGridViewTextBoxColumn();
             StatusColumn = new DataGridViewTextBoxColumn();
             FullNameColumn = new DataGridViewTextBoxColumn();
             AddressColumn = new DataGridViewTextBoxColumn();
             AmountColumn = new DataGridViewTextBoxColumn();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            IdTextBox = new TextBox();
-            CreatedTextBox = new TextBox();
-            StatusComboBox = new ComboBox();
-            AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
-            label5 = new Label();
-            OrderItemsListBox = new ListBox();
+            OrdersLabel = new Label();
+            RightPanel = new Panel();
             AmountDigitLabel = new Label();
             AmountLabel = new Label();
+            OrderItemsListBox = new ListBox();
+            label5 = new Label();
+            AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
+            StatusComboBox = new ComboBox();
+            CreatedTextBox = new TextBox();
+            IdTextBox = new TextBox();
+            label4 = new Label();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
+            PriorityOptionsPanel = new Panel();
+            DeliveryTimeComboBox = new ComboBox();
+            label6 = new Label();
+            label7 = new Label();
             tableLayoutPanel1.SuspendLayout();
             LeftPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
             RightPanel.SuspendLayout();
+            PriorityOptionsPanel.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -102,36 +106,6 @@
             OrdersDataGridView.Size = new Size(895, 745);
             OrdersDataGridView.TabIndex = 1;
             OrdersDataGridView.CellContentClick += OrdersDataGridView_CellContentClick;
-            // 
-            // OrdersLabel
-            // 
-            OrdersLabel.AutoSize = true;
-            OrdersLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            OrdersLabel.Location = new Point(3, 0);
-            OrdersLabel.Name = "OrdersLabel";
-            OrdersLabel.Size = new Size(56, 20);
-            OrdersLabel.TabIndex = 0;
-            OrdersLabel.Text = "Orders";
-            // 
-            // RightPanel
-            // 
-            RightPanel.Controls.Add(AmountDigitLabel);
-            RightPanel.Controls.Add(AmountLabel);
-            RightPanel.Controls.Add(OrderItemsListBox);
-            RightPanel.Controls.Add(label5);
-            RightPanel.Controls.Add(AddressControl);
-            RightPanel.Controls.Add(StatusComboBox);
-            RightPanel.Controls.Add(CreatedTextBox);
-            RightPanel.Controls.Add(IdTextBox);
-            RightPanel.Controls.Add(label4);
-            RightPanel.Controls.Add(label3);
-            RightPanel.Controls.Add(label2);
-            RightPanel.Controls.Add(label1);
-            RightPanel.Dock = DockStyle.Fill;
-            RightPanel.Location = new Point(910, 3);
-            RightPanel.Name = "RightPanel";
-            RightPanel.Size = new Size(902, 771);
-            RightPanel.TabIndex = 1;
             // 
             // IdColumn
             // 
@@ -187,104 +161,37 @@
             AmountColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
             AmountColumn.Width = 125;
             // 
-            // label1
+            // OrdersLabel
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label1.Location = new Point(3, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(111, 20);
-            label1.TabIndex = 1;
-            label1.Text = "Selected Order";
+            OrdersLabel.AutoSize = true;
+            OrdersLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            OrdersLabel.Location = new Point(3, 0);
+            OrdersLabel.Name = "OrdersLabel";
+            OrdersLabel.Size = new Size(56, 20);
+            OrdersLabel.TabIndex = 0;
+            OrdersLabel.Text = "Orders";
             // 
-            // label2
+            // RightPanel
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label2.Location = new Point(3, 47);
-            label2.Name = "label2";
-            label2.Size = new Size(27, 20);
-            label2.TabIndex = 2;
-            label2.Text = "ID:";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label3.Location = new Point(0, 78);
-            label3.Name = "label3";
-            label3.Size = new Size(64, 20);
-            label3.TabIndex = 3;
-            label3.Text = "Created:";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label4.Location = new Point(3, 115);
-            label4.Name = "label4";
-            label4.Size = new Size(52, 20);
-            label4.TabIndex = 4;
-            label4.Text = "Status:";
-            // 
-            // IdTextBox
-            // 
-            IdTextBox.Location = new Point(181, 44);
-            IdTextBox.Name = "IdTextBox";
-            IdTextBox.ReadOnly = true;
-            IdTextBox.Size = new Size(215, 27);
-            IdTextBox.TabIndex = 5;
-            // 
-            // CreatedTextBox
-            // 
-            CreatedTextBox.Location = new Point(181, 75);
-            CreatedTextBox.Name = "CreatedTextBox";
-            CreatedTextBox.ReadOnly = true;
-            CreatedTextBox.Size = new Size(215, 27);
-            CreatedTextBox.TabIndex = 7;
-            // 
-            // StatusComboBox
-            // 
-            StatusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            StatusComboBox.FormattingEnabled = true;
-            StatusComboBox.Location = new Point(181, 112);
-            StatusComboBox.Name = "StatusComboBox";
-            StatusComboBox.Size = new Size(215, 28);
-            StatusComboBox.TabIndex = 8;
-            // 
-            // AddressControl
-            // 
-            address2.Apartment = "";
-            address2.Building = "";
-            address2.City = "";
-            address2.Country = "";
-            address2.Index = 100000;
-            address2.Street = "";
-            AddressControl.Address = address2;
-            AddressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            AddressControl.Location = new Point(3, 166);
-            AddressControl.Name = "AddressControl";
-            AddressControl.Size = new Size(1129, 260);
-            AddressControl.TabIndex = 9;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label5.Location = new Point(3, 373);
-            label5.Name = "label5";
-            label5.Size = new Size(93, 20);
-            label5.TabIndex = 10;
-            label5.Text = "Order Items";
-            // 
-            // OrderItemsListBox
-            // 
-            OrderItemsListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            OrderItemsListBox.FormattingEnabled = true;
-            OrderItemsListBox.Location = new Point(3, 395);
-            OrderItemsListBox.Name = "OrderItemsListBox";
-            OrderItemsListBox.Size = new Size(896, 104);
-            OrderItemsListBox.TabIndex = 11;
+            RightPanel.Controls.Add(PriorityOptionsPanel);
+            RightPanel.Controls.Add(AmountDigitLabel);
+            RightPanel.Controls.Add(AmountLabel);
+            RightPanel.Controls.Add(OrderItemsListBox);
+            RightPanel.Controls.Add(label5);
+            RightPanel.Controls.Add(AddressControl);
+            RightPanel.Controls.Add(StatusComboBox);
+            RightPanel.Controls.Add(CreatedTextBox);
+            RightPanel.Controls.Add(IdTextBox);
+            RightPanel.Controls.Add(label4);
+            RightPanel.Controls.Add(label3);
+            RightPanel.Controls.Add(label2);
+            RightPanel.Controls.Add(label1);
+            RightPanel.Dock = DockStyle.Fill;
+            RightPanel.Location = new Point(910, 3);
+            RightPanel.Name = "RightPanel";
+            RightPanel.Size = new Size(902, 771);
+            RightPanel.TabIndex = 1;
+            RightPanel.Paint += RightPanel_Paint;
             // 
             // AmountDigitLabel
             // 
@@ -306,6 +213,137 @@
             AmountLabel.TabIndex = 12;
             AmountLabel.Text = "Amount:\r\n";
             // 
+            // OrderItemsListBox
+            // 
+            OrderItemsListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            OrderItemsListBox.FormattingEnabled = true;
+            OrderItemsListBox.Location = new Point(3, 395);
+            OrderItemsListBox.Name = "OrderItemsListBox";
+            OrderItemsListBox.Size = new Size(896, 104);
+            OrderItemsListBox.TabIndex = 11;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label5.Location = new Point(3, 373);
+            label5.Name = "label5";
+            label5.Size = new Size(93, 20);
+            label5.TabIndex = 10;
+            label5.Text = "Order Items";
+            // 
+            // AddressControl
+            // 
+            AddressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            AddressControl.Location = new Point(3, 166);
+            AddressControl.Name = "AddressControl";
+            AddressControl.Size = new Size(1129, 260);
+            AddressControl.TabIndex = 9;
+            // 
+            // StatusComboBox
+            // 
+            StatusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            StatusComboBox.FormattingEnabled = true;
+            StatusComboBox.Location = new Point(181, 112);
+            StatusComboBox.Name = "StatusComboBox";
+            StatusComboBox.Size = new Size(215, 28);
+            StatusComboBox.TabIndex = 8;
+            // 
+            // CreatedTextBox
+            // 
+            CreatedTextBox.Location = new Point(181, 75);
+            CreatedTextBox.Name = "CreatedTextBox";
+            CreatedTextBox.ReadOnly = true;
+            CreatedTextBox.Size = new Size(215, 27);
+            CreatedTextBox.TabIndex = 7;
+            // 
+            // IdTextBox
+            // 
+            IdTextBox.Location = new Point(181, 44);
+            IdTextBox.Name = "IdTextBox";
+            IdTextBox.ReadOnly = true;
+            IdTextBox.Size = new Size(215, 27);
+            IdTextBox.TabIndex = 5;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label4.Location = new Point(3, 115);
+            label4.Name = "label4";
+            label4.Size = new Size(52, 20);
+            label4.TabIndex = 4;
+            label4.Text = "Status:";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label3.Location = new Point(0, 78);
+            label3.Name = "label3";
+            label3.Size = new Size(64, 20);
+            label3.TabIndex = 3;
+            label3.Text = "Created:";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label2.Location = new Point(3, 47);
+            label2.Name = "label2";
+            label2.Size = new Size(27, 20);
+            label2.TabIndex = 2;
+            label2.Text = "ID:";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label1.Location = new Point(3, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(111, 20);
+            label1.TabIndex = 1;
+            label1.Text = "Selected Order";
+            // 
+            // PriorityOptionsPanel
+            // 
+            PriorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
+            PriorityOptionsPanel.Controls.Add(label6);
+            PriorityOptionsPanel.Controls.Add(label7);
+            PriorityOptionsPanel.Location = new Point(444, 3);
+            PriorityOptionsPanel.Name = "PriorityOptionsPanel";
+            PriorityOptionsPanel.Size = new Size(370, 143);
+            PriorityOptionsPanel.TabIndex = 14;
+            // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(130, 55);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(215, 28);
+            DeliveryTimeComboBox.TabIndex = 29;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label6.Location = new Point(7, 58);
+            label6.Name = "label6";
+            label6.Size = new Size(103, 20);
+            label6.TabIndex = 28;
+            label6.Text = "Delivery Time:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label7.Location = new Point(7, 11);
+            label7.Name = "label7";
+            label7.Size = new Size(120, 20);
+            label7.TabIndex = 27;
+            label7.Text = "Priority Options";
+            // 
             // OrdersTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -319,6 +357,8 @@
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).EndInit();
             RightPanel.ResumeLayout(false);
             RightPanel.PerformLayout();
+            PriorityOptionsPanel.ResumeLayout(false);
+            PriorityOptionsPanel.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -347,5 +387,9 @@
         private Label label5;
         private Label AmountDigitLabel;
         private Label AmountLabel;
+        private Panel PriorityOptionsPanel;
+        private ComboBox DeliveryTimeComboBox;
+        private Label label6;
+        private Label label7;
     }
 }
