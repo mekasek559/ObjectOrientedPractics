@@ -1,4 +1,6 @@
 ﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Model.Orders;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -122,7 +124,8 @@ namespace ObjectOrientedPractics.View.Tabs
                         order.Status,
                         customer.Fullname,
                         fullAddress,
-                        order.Amount.ToString("F2")
+                        order.Amount.ToString("F2"),
+                        order.Total.ToString("F2")
                     );
                 }
             }
@@ -150,6 +153,7 @@ namespace ObjectOrientedPractics.View.Tabs
             _selectedPriorityOrder = null;
             PriorityOptionsPanel.Visible = false;
             DeliveryTimeComboBox.SelectedIndex = -1;
+            TotalDigitLabel.Text = "0,00";
         }
 
         // Выбор заказа в таблице
@@ -196,6 +200,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
 
             AmountDigitLabel.Text = _currentOrder.Amount.ToString("F2");
+            TotalDigitLabel.Text = _currentOrder.Total.ToString("F2");
         }
 
         // Изменение статуса заказа в выпадающем списке

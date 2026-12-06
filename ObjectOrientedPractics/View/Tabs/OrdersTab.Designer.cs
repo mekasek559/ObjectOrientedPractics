@@ -31,14 +31,12 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             LeftPanel = new Panel();
             OrdersDataGridView = new DataGridView();
-            IdColumn = new DataGridViewTextBoxColumn();
-            CreatedColumn = new DataGridViewTextBoxColumn();
-            StatusColumn = new DataGridViewTextBoxColumn();
-            FullNameColumn = new DataGridViewTextBoxColumn();
-            AddressColumn = new DataGridViewTextBoxColumn();
-            AmountColumn = new DataGridViewTextBoxColumn();
             OrdersLabel = new Label();
             RightPanel = new Panel();
+            PriorityOptionsPanel = new Panel();
+            DeliveryTimeComboBox = new ComboBox();
+            label6 = new Label();
+            label7 = new Label();
             AmountDigitLabel = new Label();
             AmountLabel = new Label();
             OrderItemsListBox = new ListBox();
@@ -51,10 +49,15 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            PriorityOptionsPanel = new Panel();
-            DeliveryTimeComboBox = new ComboBox();
-            label6 = new Label();
-            label7 = new Label();
+            IdColumn = new DataGridViewTextBoxColumn();
+            CreatedColumn = new DataGridViewTextBoxColumn();
+            StatusColumn = new DataGridViewTextBoxColumn();
+            FullNameColumn = new DataGridViewTextBoxColumn();
+            AddressColumn = new DataGridViewTextBoxColumn();
+            AmountColumn = new DataGridViewTextBoxColumn();
+            TotalColumn = new DataGridViewTextBoxColumn();
+            label8 = new Label();
+            TotalDigitLabel = new Label();
             tableLayoutPanel1.SuspendLayout();
             LeftPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
@@ -95,7 +98,7 @@
             OrdersDataGridView.AllowUserToResizeRows = false;
             OrdersDataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             OrdersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { IdColumn, CreatedColumn, StatusColumn, FullNameColumn, AddressColumn, AmountColumn });
+            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { IdColumn, CreatedColumn, StatusColumn, FullNameColumn, AddressColumn, AmountColumn, TotalColumn });
             OrdersDataGridView.Location = new Point(3, 23);
             OrdersDataGridView.MultiSelect = false;
             OrdersDataGridView.Name = "OrdersDataGridView";
@@ -106,60 +109,6 @@
             OrdersDataGridView.Size = new Size(895, 745);
             OrdersDataGridView.TabIndex = 1;
             OrdersDataGridView.CellContentClick += OrdersDataGridView_CellContentClick;
-            // 
-            // IdColumn
-            // 
-            IdColumn.HeaderText = "HeaderText";
-            IdColumn.MinimumWidth = 6;
-            IdColumn.Name = "IdColumn";
-            IdColumn.ReadOnly = true;
-            IdColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            IdColumn.Width = 125;
-            // 
-            // CreatedColumn
-            // 
-            CreatedColumn.HeaderText = "Created";
-            CreatedColumn.MinimumWidth = 6;
-            CreatedColumn.Name = "CreatedColumn";
-            CreatedColumn.ReadOnly = true;
-            CreatedColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            CreatedColumn.Width = 125;
-            // 
-            // StatusColumn
-            // 
-            StatusColumn.HeaderText = "Order Status";
-            StatusColumn.MinimumWidth = 6;
-            StatusColumn.Name = "StatusColumn";
-            StatusColumn.ReadOnly = true;
-            StatusColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            StatusColumn.Width = 125;
-            // 
-            // FullNameColumn
-            // 
-            FullNameColumn.HeaderText = "Customer Full Name";
-            FullNameColumn.MinimumWidth = 6;
-            FullNameColumn.Name = "FullNameColumn";
-            FullNameColumn.ReadOnly = true;
-            FullNameColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            FullNameColumn.Width = 125;
-            // 
-            // AddressColumn
-            // 
-            AddressColumn.HeaderText = "Delivery Address";
-            AddressColumn.MinimumWidth = 6;
-            AddressColumn.Name = "AddressColumn";
-            AddressColumn.ReadOnly = true;
-            AddressColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            AddressColumn.Width = 125;
-            // 
-            // AmountColumn
-            // 
-            AmountColumn.HeaderText = "Amount";
-            AmountColumn.MinimumWidth = 6;
-            AmountColumn.Name = "AmountColumn";
-            AmountColumn.ReadOnly = true;
-            AmountColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
-            AmountColumn.Width = 125;
             // 
             // OrdersLabel
             // 
@@ -173,6 +122,8 @@
             // 
             // RightPanel
             // 
+            RightPanel.Controls.Add(TotalDigitLabel);
+            RightPanel.Controls.Add(label8);
             RightPanel.Controls.Add(PriorityOptionsPanel);
             RightPanel.Controls.Add(AmountDigitLabel);
             RightPanel.Controls.Add(AmountLabel);
@@ -192,6 +143,45 @@
             RightPanel.Size = new Size(902, 771);
             RightPanel.TabIndex = 1;
             RightPanel.Paint += RightPanel_Paint;
+            // 
+            // PriorityOptionsPanel
+            // 
+            PriorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
+            PriorityOptionsPanel.Controls.Add(label6);
+            PriorityOptionsPanel.Controls.Add(label7);
+            PriorityOptionsPanel.Location = new Point(444, 3);
+            PriorityOptionsPanel.Name = "PriorityOptionsPanel";
+            PriorityOptionsPanel.Size = new Size(370, 143);
+            PriorityOptionsPanel.TabIndex = 14;
+            // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(130, 55);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(215, 28);
+            DeliveryTimeComboBox.TabIndex = 29;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label6.Location = new Point(7, 58);
+            label6.Name = "label6";
+            label6.Size = new Size(103, 20);
+            label6.TabIndex = 28;
+            label6.Text = "Delivery Time:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label7.Location = new Point(7, 11);
+            label7.Name = "label7";
+            label7.Size = new Size(120, 20);
+            label7.TabIndex = 27;
+            label7.Text = "Priority Options";
             // 
             // AmountDigitLabel
             // 
@@ -305,44 +295,88 @@
             label1.TabIndex = 1;
             label1.Text = "Selected Order";
             // 
-            // PriorityOptionsPanel
+            // IdColumn
             // 
-            PriorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
-            PriorityOptionsPanel.Controls.Add(label6);
-            PriorityOptionsPanel.Controls.Add(label7);
-            PriorityOptionsPanel.Location = new Point(444, 3);
-            PriorityOptionsPanel.Name = "PriorityOptionsPanel";
-            PriorityOptionsPanel.Size = new Size(370, 143);
-            PriorityOptionsPanel.TabIndex = 14;
+            IdColumn.HeaderText = "HeaderText";
+            IdColumn.MinimumWidth = 6;
+            IdColumn.Name = "IdColumn";
+            IdColumn.ReadOnly = true;
+            IdColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            IdColumn.Width = 125;
             // 
-            // DeliveryTimeComboBox
+            // CreatedColumn
             // 
-            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            DeliveryTimeComboBox.FormattingEnabled = true;
-            DeliveryTimeComboBox.Location = new Point(130, 55);
-            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
-            DeliveryTimeComboBox.Size = new Size(215, 28);
-            DeliveryTimeComboBox.TabIndex = 29;
+            CreatedColumn.HeaderText = "Created";
+            CreatedColumn.MinimumWidth = 6;
+            CreatedColumn.Name = "CreatedColumn";
+            CreatedColumn.ReadOnly = true;
+            CreatedColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            CreatedColumn.Width = 125;
             // 
-            // label6
+            // StatusColumn
             // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label6.Location = new Point(7, 58);
-            label6.Name = "label6";
-            label6.Size = new Size(103, 20);
-            label6.TabIndex = 28;
-            label6.Text = "Delivery Time:";
+            StatusColumn.HeaderText = "Order Status";
+            StatusColumn.MinimumWidth = 6;
+            StatusColumn.Name = "StatusColumn";
+            StatusColumn.ReadOnly = true;
+            StatusColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            StatusColumn.Width = 125;
             // 
-            // label7
+            // FullNameColumn
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label7.Location = new Point(7, 11);
-            label7.Name = "label7";
-            label7.Size = new Size(120, 20);
-            label7.TabIndex = 27;
-            label7.Text = "Priority Options";
+            FullNameColumn.HeaderText = "Customer Full Name";
+            FullNameColumn.MinimumWidth = 6;
+            FullNameColumn.Name = "FullNameColumn";
+            FullNameColumn.ReadOnly = true;
+            FullNameColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            FullNameColumn.Width = 125;
+            // 
+            // AddressColumn
+            // 
+            AddressColumn.HeaderText = "Delivery Address";
+            AddressColumn.MinimumWidth = 6;
+            AddressColumn.Name = "AddressColumn";
+            AddressColumn.ReadOnly = true;
+            AddressColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            AddressColumn.Width = 125;
+            // 
+            // AmountColumn
+            // 
+            AmountColumn.HeaderText = "Amount";
+            AmountColumn.MinimumWidth = 6;
+            AmountColumn.Name = "AmountColumn";
+            AmountColumn.ReadOnly = true;
+            AmountColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            AmountColumn.Width = 125;
+            // 
+            // TotalColumn
+            // 
+            TotalColumn.HeaderText = "Total";
+            TotalColumn.MinimumWidth = 6;
+            TotalColumn.Name = "TotalColumn";
+            TotalColumn.ReadOnly = true;
+            TotalColumn.SortMode = DataGridViewColumnSortMode.NotSortable;
+            TotalColumn.Width = 125;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label8.Location = new Point(838, 609);
+            label8.Name = "label8";
+            label8.Size = new Size(54, 23);
+            label8.TabIndex = 15;
+            label8.Text = "Total:";
+            // 
+            // TotalDigitLabel
+            // 
+            TotalDigitLabel.AutoSize = true;
+            TotalDigitLabel.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalDigitLabel.Location = new Point(826, 647);
+            TotalDigitLabel.Name = "TotalDigitLabel";
+            TotalDigitLabel.Size = new Size(73, 38);
+            TotalDigitLabel.TabIndex = 16;
+            TotalDigitLabel.Text = "0,00";
             // 
             // OrdersTab
             // 
@@ -369,12 +403,6 @@
         private DataGridView OrdersDataGridView;
         private Label OrdersLabel;
         private Panel RightPanel;
-        private DataGridViewTextBoxColumn IdColumn;
-        private DataGridViewTextBoxColumn CreatedColumn;
-        private DataGridViewTextBoxColumn StatusColumn;
-        private DataGridViewTextBoxColumn FullNameColumn;
-        private DataGridViewTextBoxColumn AddressColumn;
-        private DataGridViewTextBoxColumn AmountColumn;
         private Label label4;
         private Label label3;
         private Label label2;
@@ -391,5 +419,14 @@
         private ComboBox DeliveryTimeComboBox;
         private Label label6;
         private Label label7;
+        private DataGridViewTextBoxColumn IdColumn;
+        private DataGridViewTextBoxColumn CreatedColumn;
+        private DataGridViewTextBoxColumn StatusColumn;
+        private DataGridViewTextBoxColumn FullNameColumn;
+        private DataGridViewTextBoxColumn AddressColumn;
+        private DataGridViewTextBoxColumn AmountColumn;
+        private DataGridViewTextBoxColumn TotalColumn;
+        private Label label8;
+        private Label TotalDigitLabel;
     }
 }

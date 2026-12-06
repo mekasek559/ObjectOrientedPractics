@@ -1,8 +1,9 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Orders
 {
     /// <summary>
     /// Представляет заказ покупателя.
@@ -74,6 +75,17 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Возвращает общую стоимость всех товаров в заказе.
         /// </summary>
+
+        /// <summary>
+        /// Возвращает и задает размер примененной скидки.
+        /// </summary>
+        public double DiscountAmount { get; set; }
+
+        /// <summary>
+        /// Возвращает итоговую стоимость заказа с учетом скидки.
+        /// </summary>
+        public double Total => Amount - DiscountAmount;
+
         public double Amount
         {
             get

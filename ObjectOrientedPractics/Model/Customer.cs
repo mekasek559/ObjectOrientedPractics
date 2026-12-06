@@ -1,4 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Orders;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 
@@ -43,6 +45,20 @@ namespace ObjectOrientedPractics.Model
         /// Возвращает уникальный идентификатор покупателя.
         /// </summary>
         public int Id => _id;
+
+        /// <summary>
+        /// Список доступных скидок покупателя.
+        /// </summary>
+        private List<IDiscount> _discounts;
+
+        /// <summary>
+        /// Возвращает и задает список скидок покупателя.
+        /// </summary>
+        public List<IDiscount> Discounts
+        {
+            get => _discounts;
+            set => _discounts = value;
+        }
 
         /// <summary>
         /// Возвращает и задает полное имя покупателя. Должно содержать не более 200 символов.
@@ -103,6 +119,7 @@ namespace ObjectOrientedPractics.Model
             Cart = new Cart();
             Orders = new List<Order>();
             IsPriority = false;
+            Discounts = new List<IDiscount> { new PointsDiscount() };
         }
 
         /// <summary>
@@ -118,6 +135,7 @@ namespace ObjectOrientedPractics.Model
             Cart = new Cart();
             Orders = new List<Order>();
             IsPriority = false;
+            Discounts = new List<IDiscount> { new PointsDiscount() };
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using ObjectOrientedPractics.Model;
+﻿using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.View.Forms;
+using ObjectOrientedPractics.Model;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -57,6 +59,40 @@ namespace ObjectOrientedPractics.View.Tabs
             CustomerslistBox.SelectedIndexChanged += CustomerslistBox_SelectedIndexChanged;
             FullNameTextBox.TextChanged += FullNameTextBox_TextChanged;
             IsPriorityCheckBox.CheckedChanged += IsPriorityCheckBox_CheckedChanged;
+            AddDiscountButton.Click += AddDiscountButton_Click;
+            RemoveDiscountButton.Click += RemoveDiscountButton_Click;
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки добавления процентной скидки покупателю.
+        /// </summary>
+        private void AddDiscountButton_Click(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null) return;
+
+            using (AddDiscountForm form = new AddDiscountForm())
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    PercentDiscount newDiscount = new PercentDiscount(form.SelectedCategory);
+                    _currentCustomer.Discounts.Add(newDiscount);
+                    UpdateDiscountsListBox();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки удаления выбранной скидки покупателя.
+        /// </summary>
+        private void RemoveDiscountButton_Click(object sender, EventArgs e)
+        {
+            int index = DiscountsListBox.SelectedIndex;
+
+            // Нельзя удалять накопительную скидку (она всегда под индексом 0)
+            if (_currentCustomer == null || index <= 0) return;
+
+            _currentCustomer.Discounts.RemoveAt(index);
+            UpdateDiscountsListBox();
         }
 
         private void AddButton_Click(object sender, EventArgs e)
@@ -69,6 +105,21 @@ namespace ObjectOrientedPractics.View.Tabs
             _customers.Add(_currentCustomer);
             CustomerslistBox.Items.Add(_currentCustomer.Fullname);
             CustomerslistBox.SelectedIndex = _customers.Count - 1;
+        }
+
+        /// <summary>
+        /// Обновляет список скидок выбранного покупателя в интерфейсе.
+        /// </summary>
+        private void UpdateDiscountsListBox()
+        {
+            DiscountsListBox.Items.Clear();
+
+            if (_currentCustomer == null) return;
+
+            foreach (var discount in _currentCustomer.Discounts)
+            {
+                DiscountsListBox.Items.Add(discount.Info);
+            }
         }
 
         private void RemoveButton_Click(object sender, EventArgs e)
@@ -84,6 +135,7 @@ namespace ObjectOrientedPractics.View.Tabs
             FullNameTextBox.Text = "";
             AddressControl.Address = null;
             IsPriorityCheckBox.Checked = false;
+            DiscountsListBox.Items.Clear();
         }
 
         private void CustomerslistBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -96,6 +148,7 @@ namespace ObjectOrientedPractics.View.Tabs
             FullNameTextBox.Text = _currentCustomer.Fullname;
             AddressControl.Address = _currentCustomer.Address;
             IsPriorityCheckBox.Checked = _currentCustomer.IsPriority;
+            UpdateDiscountsListBox();
         }
 
         private void FullNameTextBox_TextChanged(object sender, EventArgs e)
