@@ -6,7 +6,7 @@ namespace ObjectOrientedPractics.Model.Discounts
     /// <summary>
     /// Представляет накопительную скидку в баллах.
     /// </summary>
-    public class PointsDiscount : IDiscount
+    public class PointsDiscount : IDiscount, IComparable<PointsDiscount>
     {
         /// <summary>
         /// Количество накопленных баллов.
@@ -107,6 +107,17 @@ namespace ObjectOrientedPractics.Model.Discounts
                 sum += items[i].Cost;
             }
             return sum;
+        }
+
+        /// <inheritdoc />
+        public int CompareTo(PointsDiscount other)
+        {
+            if (other == null)
+            {
+                return 1;
+            }
+
+            return Points.CompareTo(other.Points);
         }
     }
 }

@@ -8,7 +8,7 @@ namespace ObjectOrientedPractics.Model.Orders
     /// <summary>
     /// Представляет заказ покупателя.
     /// </summary>
-    public class Order
+    public class Order : IEquatable<Order>
     {
         /// <summary>
         /// Уникальный идентификатор заказа.
@@ -129,6 +129,65 @@ namespace ObjectOrientedPractics.Model.Orders
             Address = address;
             Items = new List<Item>(items);
             Status = OrderStatus.New;
+        }
+
+        /// <inheritdoc />
+        public bool Equals(Order other)
+        {
+            if (other == null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            if (Id != other.Id
+                || Date != other.Date
+                || Status != other.Status
+                || DiscountAmount != other.DiscountAmount
+                || !Equals(Address, other.Address))
+            {
+                return false;
+            }
+
+            if (Items == null && other.Items == null)
+            {
+                return true;
+            }
+
+            if (Items == null || other.Items == null || Items.Count != other.Items.Count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < Items.Count; i++)
+            {
+                if (!Equals(Items[i], other.Items[i]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <inheritdoc />
+        public override bool Equals(object other)
+        {
+            if (other == null)
+            {
+                return false;
+            }
+
+            if (other is not Order order)
+            {
+                return false;
+            }
+
+            return Equals(order);
         }
     }
 }

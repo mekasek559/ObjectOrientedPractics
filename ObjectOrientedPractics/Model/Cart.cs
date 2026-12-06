@@ -1,11 +1,12 @@
 ﻿using System.Collections.Generic;
+using System;
 
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
     /// Представляет корзину товаров покупателя.
     /// </summary>
-    public class Cart
+    public class Cart : ICloneable
     {
         /// <summary>
         /// Список товаров в корзине.
@@ -49,6 +50,17 @@ namespace ObjectOrientedPractics.Model
         public Cart()
         {
             Items = new List<Item>();
+        }
+
+        /// <inheritdoc />
+        public object Clone()
+        {
+            Cart clone = new Cart();
+            if (Items != null)
+            {
+                clone.Items = new List<Item>(Items);
+            }
+            return clone;
         }
     }
 }

@@ -7,7 +7,7 @@ namespace ObjectOrientedPractics.Model
     /// <summary>
     /// Товар.
     /// </summary>
-    public class Item
+    public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     {
         /// <summary>
         /// Уникальный ID товара.
@@ -110,6 +110,58 @@ namespace ObjectOrientedPractics.Model
             Cost = cost;
             Category = category;
             _id = IdGenerator.GetNextId();
+        }
+
+        /// <inheritdoc />
+        public object Clone()
+        {
+            return new Item(Name, Info, Cost, Category);
+        }
+
+        /// <inheritdoc />
+        public bool Equals(Item other)
+        {
+            if (other == null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return Name == other.Name
+                && Info == other.Info
+                && Cost == other.Cost
+                && Category == other.Category;
+        }
+
+        /// <inheritdoc />
+        public override bool Equals(object other)
+        {
+            if (other == null)
+            {
+                return false;
+            }
+
+            if (other is not Item item)
+            {
+                return false;
+            }
+
+            return Equals(item);
+        }
+
+        /// <inheritdoc />
+        public int CompareTo(Item other)
+        {
+            if (other == null)
+            {
+                return 1;
+            }
+
+            return Cost.CompareTo(other.Cost);
         }
     }
 }

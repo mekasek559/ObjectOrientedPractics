@@ -7,7 +7,7 @@ namespace ObjectOrientedPractics.Model.Discounts
     /// <summary>
     /// Представляет процентную скидку на конкретную категорию товаров.
     /// </summary>
-    public class PercentDiscount : IDiscount
+    public class PercentDiscount : IDiscount, IComparable<PercentDiscount>
     {
         /// <summary>
         /// Текущий размер скидки в процентах (от 1 до 10).
@@ -121,6 +121,17 @@ namespace ObjectOrientedPractics.Model.Discounts
                 }
             }
             return sum;
+        }
+
+        /// <inheritdoc />
+        public int CompareTo(PercentDiscount other)
+        {
+            if (other == null)
+            {
+                return 1;
+            }
+
+            return Percent.CompareTo(other.Percent);
         }
     }
 }
