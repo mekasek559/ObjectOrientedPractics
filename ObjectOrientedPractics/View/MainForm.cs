@@ -1,5 +1,4 @@
 using ObjectOrientedPractics.Model;
-using ObjectOrientedPractics.View.Tabs;
 using System;
 using System.Windows.Forms;
 
@@ -29,28 +28,32 @@ namespace ObjectOrientedPractics
             cartsTab1.Customers = _store.Customers;
             ordersTab1.Customers = _store.Customers;
 
-            // Подписываемся на событие переключения вкладок
-            tabControl1.SelectedIndexChanged += TabControl1_SelectedIndexChanged;
+            // Подписываемся на событие изменения товаров на вкладке ItemsTab
+            itemsTab1.ItemsChanged += ItemsTab1_ItemsChanged;
+            customersTab1.CustomersChanged += CustomersTab1_CustomersChanged;
         }
 
         /// <summary>
-        /// Обработчик переключения вкладок в главном окне.
+        /// Обработчик события изменения товаров, обновляющий данные на остальных вкладках.
         /// </summary>
-        private void TabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void ItemsTab1_ItemsChanged(object sender, EventArgs e)
         {
-            if (tabControl1.SelectedIndex == 2)
-            {
-                cartsTab1.RefreshData();
-            }
-            else if (tabControl1.SelectedIndex == 3)
-            {
-                ordersTab1.RefreshData();
-            }
+            cartsTab1.RefreshData();
+            ordersTab1.RefreshData();
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        /// <summary>
+        /// Обработчик события изменения покупателей, обновляющий данные на остальных вкладках.
+        /// </summary>
+        private void CustomersTab1_CustomersChanged(object sender, EventArgs e)
+        {
+            cartsTab1.RefreshData();
+            ordersTab1.RefreshData();
         }
     }
 }

@@ -18,6 +18,11 @@ namespace ObjectOrientedPractics.View.Tabs
         private List<Customer> _customers = new List<Customer>();
 
         /// <summary>
+        /// Событие изменения списка или данных покупателей.
+        /// </summary>
+        public event EventHandler<EventArgs> CustomersChanged;
+
+        /// <summary>
         /// Выбранный покупатель.
         /// </summary>
         private Customer _currentCustomer;
@@ -105,6 +110,7 @@ namespace ObjectOrientedPractics.View.Tabs
             _customers.Add(_currentCustomer);
             CustomerslistBox.Items.Add(_currentCustomer.Fullname);
             CustomerslistBox.SelectedIndex = _customers.Count - 1;
+            CustomersChanged?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>
@@ -136,6 +142,7 @@ namespace ObjectOrientedPractics.View.Tabs
             AddressControl.Address = null;
             IsPriorityCheckBox.Checked = false;
             DiscountsListBox.Items.Clear();
+            CustomersChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void CustomerslistBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -159,6 +166,7 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 _currentCustomer.Fullname = FullNameTextBox.Text;
                 CustomerslistBox.Items[CustomerslistBox.SelectedIndex] = _currentCustomer.Fullname;
+                CustomersChanged?.Invoke(this, EventArgs.Empty);
             }
             catch
             {
@@ -174,6 +182,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (_currentCustomer == null) return;
 
             _currentCustomer.IsPriority = IsPriorityCheckBox.Checked;
+            CustomersChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

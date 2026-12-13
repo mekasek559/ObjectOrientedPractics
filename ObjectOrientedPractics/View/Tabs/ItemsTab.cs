@@ -7,6 +7,9 @@ using System.Windows.Forms;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
+    /// <summary>
+    /// Вкладка управления списком товаров.
+    /// </summary>
     public partial class ItemsTab : UserControl
     {
         // Список всех товаров
@@ -20,6 +23,11 @@ namespace ObjectOrientedPractics.View.Tabs
 
         // Флаг для предотвращения зацикливания событий при программном обновлении UI
         private bool _isUpdatingUi;
+
+        /// <summary>
+        /// Событие изменения списка или свойств товаров на вкладке.
+        /// </summary>
+        public event EventHandler<EventArgs> ItemsChanged;
 
         /// <summary>
         /// Возвращает и задает список товаров вкладки.
@@ -46,14 +54,14 @@ namespace ObjectOrientedPractics.View.Tabs
             CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
             CategoryComboBox.SelectedIndex = -1;
 
-            // Заполняем способы сортировки (пункты 14-15)
+            // Заполняем способы сортировки
             OrderByComboBox.Items.AddRange(new object[]
             {
                 "Name",
                 "Cost (Ascending)",
                 "Cost (Descending)"
             });
-            OrderByComboBox.SelectedIndex = 0; // По умолчанию — сортировка по имени
+            OrderByComboBox.SelectedIndex = 0;
 
             // Подписываемся на события
             AddButton.Click += AddButton_Click;
@@ -70,7 +78,7 @@ namespace ObjectOrientedPractics.View.Tabs
         }
 
         /// <summary>
-        /// Фильтрует и сортирует товары, обновляя _displayedItems и ItemslistBox (пункты 9, 10, 15, 16).
+        /// Фильтрует и сортирует товары, обновляя _displayedItems и ItemslistBox.
         /// </summary>
         private void UpdateDisplayedItems()
         {
@@ -79,10 +87,9 @@ namespace ObjectOrientedPractics.View.Tabs
             _isUpdatingUi = true;
             try
             {
-                // Запоминаем текущий выбранный товар (пункт 15)
                 Item selectedItem = _currentItem;
 
-                // 1. Фильтрация по строке поиска (пункт 9)
+                // 1. Фильтрация по строке поиска
                 string searchText = FindTextBox.Text.Trim();
                 List<Item> result;
 
@@ -97,7 +104,7 @@ namespace ObjectOrientedPractics.View.Tabs
                         item.Name.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0);
                 }
 
-                // 2. Сортировка отфильтрованного списка (пункты 12, 15, 16)
+                // 2. Сортировка отфильтрованного списка
                 switch (OrderByComboBox.SelectedIndex)
                 {
                     case 0:
@@ -120,7 +127,7 @@ namespace ObjectOrientedPractics.View.Tabs
                     ItemslistBox.Items.Add(item.Name);
                 }
 
-                // 4. Восстанавливаем выделение на правой панели, если товар остался в списке (пункт 15)
+                // 4. Восстанавливаем выделение на правой панели, если товар остался в списке
                 if (selectedItem != null)
                 {
                     int newIndex = _displayedItems.IndexOf(selectedItem);
@@ -178,6 +185,7 @@ namespace ObjectOrientedPractics.View.Tabs
             _currentItem = newItem;
 
             UpdateDisplayedItems();
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         // Кнопка Remove
@@ -186,7 +194,6 @@ namespace ObjectOrientedPractics.View.Tabs
             int index = ItemslistBox.SelectedIndex;
             if (index == -1) return;
 
-            // Находим реальный индекс удаляемого товара в общем списке _items (пункт 10)
             Item itemToRemove = _displayedItems[index];
             int indexInAllItems = _items.IndexOf(itemToRemove);
 
@@ -197,6 +204,7 @@ namespace ObjectOrientedPractics.View.Tabs
 
             _currentItem = null;
             UpdateDisplayedItems();
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         // Выбор товара в списке
@@ -210,7 +218,6 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
             }
 
-            // Берём товар из _displayedItems, а не из _items (пункт 10)
             _currentItem = _displayedItems[ItemslistBox.SelectedIndex];
 
             _isUpdatingUi = true;
@@ -237,11 +244,12 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 _currentItem.Cost = double.Parse(CostTextBox.Text);
 
-                // Если активна сортировка по цене — обновляем порядок в списке
                 if (OrderByComboBox.SelectedIndex == 1 || OrderByComboBox.SelectedIndex == 2)
                 {
                     UpdateDisplayedItems();
                 }
+
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch
             {
@@ -258,6 +266,7 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 _currentItem.Name = NameTextBox.Text;
                 UpdateDisplayedItems();
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch
             {
@@ -273,6 +282,7 @@ namespace ObjectOrientedPractics.View.Tabs
             try
             {
                 _currentItem.Info = DescriptionTextBox.Text;
+                ItemsChanged?.Invoke(this, EventArgs.Empty);
             }
             catch
             {
@@ -286,6 +296,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (_isUpdatingUi || _currentItem == null || CategoryComboBox.SelectedIndex == -1) return;
 
             _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void ItemsTab_Load(object sender, EventArgs e) { }

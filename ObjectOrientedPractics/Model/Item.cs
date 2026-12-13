@@ -30,6 +30,21 @@ namespace ObjectOrientedPractics.Model
         private double _cost;
 
         /// <summary>
+        /// Событие изменения названия товара.
+        /// </summary>
+        public event EventHandler<EventArgs> NameChanged;
+
+        /// <summary>
+        /// Событие изменения описания товара.
+        /// </summary>
+        public event EventHandler<EventArgs> InfoChanged;
+
+        /// <summary>
+        /// Событие изменения стоимости товара.
+        /// </summary>
+        public event EventHandler<EventArgs> CostChanged;
+
+        /// <summary>
         /// Возвращает уникальный идентификатор товара.
         /// </summary>
         public int Id
@@ -47,7 +62,11 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
-                _name = value;
+                if (_name != value)
+                {
+                    _name = value;
+                    NameChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 
@@ -61,7 +80,11 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
-                _info = value;
+                if (_info != value)
+                {
+                    _info = value;
+                    InfoChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
 
@@ -79,9 +102,18 @@ namespace ObjectOrientedPractics.Model
                     throw new ArgumentException("Cost must be in range [0, 100 000]");
                 }
 
-                _cost = value;
+                if (_cost != value)
+                {
+                    _cost = value;
+                    CostChanged?.Invoke(this, EventArgs.Empty);
+                }
             }
         }
+
+        /// <summary>
+        /// Возвращает и задает категорию товара.
+        /// </summary>
+        public Category Category { get; set; }
 
         /// <summary>
         /// Создает экземпляр класса <see cref="Item"/> по умолчанию.
@@ -93,16 +125,12 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Возвращает и задает категорию товара.
-        /// </summary>
-        public Category Category { get; set; }
-
-        /// <summary>
         /// Создает экземпляр класса <see cref="Item"/> с инициализацией полей.
         /// </summary>
         /// <param name="name">Название товара. Должно быть не более 200 символов.</param>
         /// <param name="info">Описание товара. Должно быть не более 1000 символов.</param>
         /// <param name="cost">Стоимость товара. Должна быть в диапазоне от 0 до 100 000.</param>
+        /// <param name="category">Категория товара.</param>
         public Item(string name, string info, double cost, Category category)
         {
             Name = name;
