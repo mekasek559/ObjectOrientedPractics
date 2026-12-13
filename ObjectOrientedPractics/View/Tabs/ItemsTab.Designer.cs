@@ -24,12 +24,18 @@
         {
             tableLayoutPanel1 = new TableLayoutPanel();
             LeftPanel = new Panel();
+            OrderByComboBox = new ComboBox();
+            label2 = new Label();
+            FindTextBox = new TextBox();
+            label1 = new Label();
             ButtonTableLayoutPanel = new TableLayoutPanel();
             AddButton = new Button();
             RemoveButton = new Button();
             ItemslistBox = new ListBox();
             ItemsLabel = new Label();
             RightPanel = new Panel();
+            CategoryComboBox = new ComboBox();
+            CategoryLabel = new Label();
             DescriptionTextBox = new TextBox();
             DescriptionLabel = new Label();
             NameTextBox = new TextBox();
@@ -39,8 +45,6 @@
             CostTextBox = new TextBox();
             IdTextBox = new TextBox();
             SelectedItemLabel = new Label();
-            CategoryLabel = new Label();
-            CategoryComboBox = new ComboBox();
             tableLayoutPanel1.SuspendLayout();
             LeftPanel.SuspendLayout();
             ButtonTableLayoutPanel.SuspendLayout();
@@ -59,20 +63,58 @@
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 1;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel1.Size = new Size(800, 600);
+            tableLayoutPanel1.Size = new Size(800, 645);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // LeftPanel
             // 
             LeftPanel.BackColor = SystemColors.Control;
+            LeftPanel.Controls.Add(OrderByComboBox);
+            LeftPanel.Controls.Add(label2);
+            LeftPanel.Controls.Add(FindTextBox);
+            LeftPanel.Controls.Add(label1);
             LeftPanel.Controls.Add(ButtonTableLayoutPanel);
             LeftPanel.Controls.Add(ItemslistBox);
             LeftPanel.Controls.Add(ItemsLabel);
             LeftPanel.Dock = DockStyle.Fill;
             LeftPanel.Location = new Point(3, 3);
             LeftPanel.Name = "LeftPanel";
-            LeftPanel.Size = new Size(314, 594);
+            LeftPanel.Size = new Size(314, 639);
             LeftPanel.TabIndex = 0;
+            // 
+            // OrderByComboBox
+            // 
+            OrderByComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            OrderByComboBox.FormattingEnabled = true;
+            OrderByComboBox.Location = new Point(87, 542);
+            OrderByComboBox.Name = "OrderByComboBox";
+            OrderByComboBox.Size = new Size(151, 28);
+            OrderByComboBox.TabIndex = 6;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(11, 545);
+            label2.Name = "label2";
+            label2.Size = new Size(70, 20);
+            label2.TabIndex = 5;
+            label2.Text = "Order by:";
+            // 
+            // FindTextBox
+            // 
+            FindTextBox.Location = new Point(54, 29);
+            FindTextBox.Name = "FindTextBox";
+            FindTextBox.Size = new Size(204, 27);
+            FindTextBox.TabIndex = 4;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(8, 33);
+            label1.Name = "label1";
+            label1.Size = new Size(40, 20);
+            label1.TabIndex = 3;
+            label1.Text = "Find:";
             // 
             // ButtonTableLayoutPanel
             // 
@@ -83,7 +125,7 @@
             ButtonTableLayoutPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             ButtonTableLayoutPanel.Controls.Add(AddButton, 0, 0);
             ButtonTableLayoutPanel.Controls.Add(RemoveButton, 1, 0);
-            ButtonTableLayoutPanel.Location = new Point(2, 541);
+            ButtonTableLayoutPanel.Location = new Point(2, 586);
             ButtonTableLayoutPanel.Name = "ButtonTableLayoutPanel";
             ButtonTableLayoutPanel.RowCount = 1;
             ButtonTableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
@@ -114,12 +156,12 @@
             // 
             // ItemslistBox
             // 
-            ItemslistBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            ItemslistBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             ItemslistBox.FormattingEnabled = true;
             ItemslistBox.IntegralHeight = false;
-            ItemslistBox.Location = new Point(3, 30);
+            ItemslistBox.Location = new Point(3, 82);
             ItemslistBox.Name = "ItemslistBox";
-            ItemslistBox.Size = new Size(308, 505);
+            ItemslistBox.Size = new Size(308, 447);
             ItemslistBox.TabIndex = 1;
             // 
             // ItemsLabel
@@ -149,8 +191,26 @@
             RightPanel.Dock = DockStyle.Fill;
             RightPanel.Location = new Point(323, 3);
             RightPanel.Name = "RightPanel";
-            RightPanel.Size = new Size(474, 594);
+            RightPanel.Size = new Size(474, 639);
             RightPanel.TabIndex = 1;
+            // 
+            // CategoryComboBox
+            // 
+            CategoryComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            CategoryComboBox.FormattingEnabled = true;
+            CategoryComboBox.Location = new Point(92, 100);
+            CategoryComboBox.Name = "CategoryComboBox";
+            CategoryComboBox.Size = new Size(159, 28);
+            CategoryComboBox.TabIndex = 11;
+            // 
+            // CategoryLabel
+            // 
+            CategoryLabel.AutoSize = true;
+            CategoryLabel.Location = new Point(8, 103);
+            CategoryLabel.Name = "CategoryLabel";
+            CategoryLabel.Size = new Size(69, 20);
+            CategoryLabel.TabIndex = 10;
+            CategoryLabel.Text = "Category";
             // 
             // DescriptionTextBox
             // 
@@ -240,31 +300,13 @@
             SelectedItemLabel.TabIndex = 0;
             SelectedItemLabel.Text = "Selected Item";
             // 
-            // CategoryLabel
-            // 
-            CategoryLabel.AutoSize = true;
-            CategoryLabel.Location = new Point(8, 103);
-            CategoryLabel.Name = "CategoryLabel";
-            CategoryLabel.Size = new Size(69, 20);
-            CategoryLabel.TabIndex = 10;
-            CategoryLabel.Text = "Category";
-            // 
-            // CategoryComboBox
-            // 
-            CategoryComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            CategoryComboBox.FormattingEnabled = true;
-            CategoryComboBox.Location = new Point(92, 100);
-            CategoryComboBox.Name = "CategoryComboBox";
-            CategoryComboBox.Size = new Size(159, 28);
-            CategoryComboBox.TabIndex = 11;
-            // 
             // ItemsTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tableLayoutPanel1);
             Name = "ItemsTab";
-            Size = new Size(800, 600);
+            Size = new Size(800, 645);
             tableLayoutPanel1.ResumeLayout(false);
             LeftPanel.ResumeLayout(false);
             LeftPanel.PerformLayout();
@@ -295,5 +337,9 @@
         private Label DescriptionLabel;
         private Label CategoryLabel;
         private ComboBox CategoryComboBox;
+        private ComboBox OrderByComboBox;
+        private Label label2;
+        private TextBox FindTextBox;
+        private Label label1;
     }
 }
